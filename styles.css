@@ -582,6 +582,10 @@ h3 {
   font-size: 0.9rem;
 }
 
+#danfusion-2026 {
+  scroll-margin-top: 160px;
+}
+
 .conference-award {
   display: inline-flex;
   margin-bottom: 12px;
@@ -1009,6 +1013,10 @@ h3 {
 }
 
 @media (max-width: 860px) {
+  #danfusion-2026 {
+    scroll-margin-top: 220px;
+  }
+
   .site-header,
   .hero,
   .split-section,
@@ -1096,6 +1104,10 @@ h3 {
 }
 
 @media (max-width: 560px) {
+  #danfusion-2026 {
+    scroll-margin-top: 280px;
+  }
+
   .conference-event-gallery {
     grid-template-columns: 1fr;
   }

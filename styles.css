@@ -582,6 +582,53 @@ h3 {
   font-size: 0.9rem;
 }
 
+.conference-award {
+  display: inline-flex;
+  margin-bottom: 12px;
+  border: 1px solid rgba(198, 132, 44, 0.35);
+  border-radius: 999px;
+  padding: 6px 12px;
+  color: #6b440c;
+  background: #fff3df;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.conference-news-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.conference-event-gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.conference-event-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.conference-event-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.conference-event-gallery figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
 .visit-section {
   padding-top: 0;
 }
@@ -1049,6 +1096,10 @@ h3 {
 }
 
 @media (max-width: 560px) {
+  .conference-event-gallery {
+    grid-template-columns: 1fr;
+  }
+
   main,
   .site-footer {
     width: min(100% - 28px, 1120px);
@@ -1148,3 +1199,4 @@ h3 {
     flex-direction: column;
   }
 }
+

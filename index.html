@@ -3,12 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Amirhossein Bayat</title>
-  <meta name="description" content="Personal webpage of Amirhossein Bayat: papers, resume, interests, and contact information.">
+  <title>Amirhossein Bayat | Topology optimization and heat transfer</title>
+  <meta name="description" content="Amirhossein Bayat studies topology optimization for turbulent flows and high-heat-flux cooling at the University of Southern Denmark.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=danfusion-e6ac32d6">
+  <style>
+    body {background:#faf9f5;--muted:#495860;--shadow:none}
+    .site-header {background:#faf9f5f5;padding:16px max(20px,calc((100% - 1120px)/2));display:flex}
+    .menu {display:none}
+    .brand {align-items:center}
+    .nav a:last-child {color:white;background:var(--accent-dark)}
+    .hero {min-height:0;grid-template-columns:1.13fr 1fr;padding:64px 0;gap:5%}
+    h1,h2 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;color:#103d39}
+    h1 {font-size:clamp(3rem,7.6vw,6.65rem);line-height:.96}
+    .eyebrow {letter-spacing:.11em;font-size:.81rem}
+    .hero-text {font-size:1.16rem;line-height:1.55;color:#283936;margin-bottom:14px}
+    .affiliation {line-height:1.55;color:var(--muted);margin-bottom:24px}
+    .profiles {display:flex;flex-wrap:wrap;gap:12px 22px;color:var(--accent-dark);font-weight:600;font-size:.92rem}
+    .hero .profiles {margin-top:22px}
+    .profiles a,.talk a {text-underline-offset:5px;text-decoration-color:#adc6bb}
+    .talk {margin:0;position:relative}
+    .talk div {aspect-ratio:1/1;overflow:hidden;border-radius:6px}
+    .talk img {width:100%;height:100%;object-fit:cover;object-position:68% center;transform:scale(1.38);transform-origin:70% 91%}
+    .talk figcaption {margin-top:12px;color:var(--accent-dark);font-size:.92rem;text-align:right}
+    #papers {border-top:1px solid var(--line);padding-top:40px}
+    main [id],#danfusion-2026 {scroll-margin-top:84px}
+    .ongoing {margin:54px 0 26px}
+    .project-card {min-height:0}
+    .project-card h3 {line-height:1.35}
+    .thermal {background:#e2eee8;justify-content:center}
+    .thermal h3 {font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.12}
+    .project-topline {gap:12px;flex-wrap:wrap}
+    .site-footer {flex-wrap:wrap;gap:22px}
+    @media(max-width:940px){
+      .hero {grid-template-columns:1fr;gap:32px;padding:38px 0}
+      .talk div {aspect-ratio:1.55}
+      .talk img {transform:scale(1.15);object-position:center bottom}
+      .site-header {flex-wrap:wrap;gap:12px;padding:12px 16px}
+      .menu {display:block;background:transparent;color:var(--accent-dark);font:inherit;border:1px solid;border-radius:6px;padding:8px 12px}
+      .nav {width:100%;display:grid;grid-template-columns:1fr 1fr}
+      .menu[aria-expanded=false]+.nav {display:none}
+      h1 {font-size:min(15.6vw,6rem)}
+      .hero-text {font-size:1.07rem}
+      .hero-actions .button {padding:0 12px;font-size:.94rem}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.paper-image{transition:none}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -16,58 +58,37 @@
       <span class="brand-mark">AB</span>
       <span>Amirhossein Bayat</span>
     </a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#papers">Papers</a>
-      <a href="#conferences">Conferences</a>
-      <a href="#granted-funds">Funds</a>
-      <a href="#research-visit">Research Visit</a>
-      <a href="#heat-sink">Projects</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#supervision">Supervision</a>
-      <a href="#resume">Resume</a>
-      <a href="#interests">Interests</a>
-      <a href="#contact">Contact</a>
+    <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" class="nav" aria-label="Main navigation">
+      <a href="#papers">Research</a><a href="#conferences">Conferences</a>
+      <a href="#heat-sink">Projects</a><a href="#teaching">Teaching</a>
+      <a href="#resume">CV</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Personal webpage</p>
-        <h1>Amirhossein Bayat</h1>
-        <p class="hero-text">
-          I am a Ph.D. candidate in Mechanical Engineering at the University of Southern
-          Denmark, working on topology optimization for thermal-fluid systems. My
-          research focuses on high-heat-flux cooling, turbulent flow modeling,
-          conjugate heat transfer, and density-based optimization methods for
-          fluid-flow design.
-        </p>
+        <p class="eyebrow">Mechanical engineering · Odense, Denmark</p>
+        <h1>Amirhossein<br>Bayat</h1>
+        <p class="hero-text">I design cooling channels for systems that generate intense heat. My research uses topology optimization to find where coolant should flow and where solid material should carry heat away.</p>
+        <p class="affiliation">PhD researcher in the <a href="https://joealexandersen.com/group-2">MSOE group</a> at the University of Southern Denmark.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#papers">View papers</a>
-          <a class="button secondary" href="#contact">Email me</a>
+          <a class="button primary" href="#papers">Explore research ↓</a>
+          <a class="button secondary" href="downloads/Amirhossein_Bayat_resume.pdf" download>Download CV</a>
         </div>
+        <div class="profiles"><a href="https://portal.findresearcher.sdu.dk/en/persons/abay/">SDU profile ↗</a><a href="https://orcid.org/0009-0007-8955-2432">ORCID ↗</a><a href="mailto:abay@sdu.dk">abay@sdu.dk</a></div>
       </div>
-      <aside class="hero-panel" aria-label="Profile summary">
-        <div>
-          <span class="panel-label">Focus</span>
-          <strong>Topology optimization, fluid mechanics, turbulent flow, and conjugate heat transfer</strong>
-        </div>
-        <div>
-          <span class="panel-label">Currently</span>
-          <strong>Ph.D. researcher at <a href="https://joealexandersen.com/group-2" target="_blank" rel="noopener noreferrer">MSOE group</a>, University of Southern Denmark</strong>
-        </div>
-        <div>
-          <span class="panel-label">Location</span>
-          <strong>Odense, Denmark</strong>
-        </div>
-      </aside>
+      <figure class="talk">
+        <div><img src="images/amir-conference-talk.jpg" alt="Amirhossein Bayat presenting his work on turbulent flow and high heat flux cooling"></div>
+        <figcaption><a href="#conferences">Talks and conferences ↘</a></figcaption>
+      </figure>
     </section>
 
     <section class="section" id="papers">
       <div class="section-heading">
         <p class="eyebrow">Selected research</p>
-        <h2>Papers</h2>
-        <p>Selected journal articles, preprints, and manuscripts connected to thermal-fluid topology optimization.</p>
+        <h2>Publications</h2>
       </div>
       <div class="project-grid">
         <article class="project-card">
@@ -86,15 +107,13 @@
             </div>
           </div>
           <div class="project-topline">
-            <span>Paper 01</span>
-            <a href="https://link.springer.com/article/10.1007/s00158-025-04212-7" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 01 article">Article</a>
+            <span>SMO · 69, 23 (2026)</span>
+            <a href="https://doi.org/10.1007/s00158-025-04212-7" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 01 article">DOI ↗</a>
           </div>
           <h3>Density-based topology optimization for Navier-Stokes flow with free-slip boundary conditions</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
           <p>
-            This published work introduces a way to impose free-slip boundary conditions
-            in density-based topology optimization for Navier-Stokes flow, using zero
-            tangential viscous stress along implicit walls.
+            We model walls that prevent flow through them while allowing fluid to slide along them. The method imposes zero tangential viscous stress as the wall shape evolves.
           </p>
           <div class="tags">
             <span>Topology optimization</span>
@@ -117,15 +136,13 @@
             </div>
           </div>
           <div class="project-topline">
-            <span>Paper 02</span>
-            <a href="https://www.sciencedirect.com/science/article/pii/S0045782526003737" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 02 article">Article</a>
+            <span>CMAME · 460, 119100 (2026)</span>
+            <a href="https://doi.org/10.1016/j.cma.2026.119100" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 02 article">DOI ↗</a>
           </div>
-          <h3>Density-based topology optimization for turbulent fluid flow using the standard k-epsilon RANS model with wall-functions imposed through an implicit wall penalty formulation</h3>
+          <h3>Density-based topology optimization for turbulent fluid flow using the standard k–ε RANS model with wall functions imposed through an implicit wall penalty formulation</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
           <p>
-            This published article presents an implicit wall-function formulation for turbulent
-            topology optimization with RANS modeling, enabling high-Reynolds-number
-            designs on coarser meshes without body-fitted walls.
+            We impose wall functions along evolving fluid–solid interfaces. This lets us optimize turbulent flows on a fixed mesh without rebuilding it at every design step.
           </p>
           <div class="tags">
             <span>Turbulent flow</span>
@@ -134,28 +151,36 @@
           </div>
         </article>
 
+        </div>
+      <h2 class="ongoing">Ongoing research</h2>
+      <div class="project-grid">
         <article class="project-card">
           <div class="paper-carousel" aria-label="Visual for Paper 03">
-            <video class="paper-video" autoplay muted loop playsinline>
+            <video class="paper-video" controls muted loop playsinline preload="metadata">
               <source src="videos/high-heat-flux-cooling.mp4" type="video/mp4">
             </video>
           </div>
           <div class="project-topline">
-            <span>Paper 03</span>
-            <span class="status-label">Under preparation</span>
+            <span>Cooling channels</span>
+            <span class="status-label">In preparation</span>
           </div>
           <h3>Topology optimization of high heat flux cooling using conjugate heat transfer</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
           <p>
-            A manuscript under preparation focused on thermal-fluid topology optimization
-            for high-heat-flux cooling, using conjugate heat transfer to connect flow
-            design with heat removal performance.
+            How should cooling channels branch when pumping pressure is limited? We model heat conduction in the solid and heat transport in the coolant together to investigate this trade-off.
           </p>
           <div class="tags">
             <span>Conjugate heat transfer</span>
             <span>Cooling design</span>
-            <span>Under preparation</span>
+            <span>Turbulent flow</span>
           </div>
+        </article>
+        <article class="project-card thermal">
+          <div class="project-topline"><span>Heat conduction</span><span class="status-label">Under review</span></div>
+          <h3>Thermal contact resistance in density-based topology optimization of heat conduction</h3>
+          <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
+          <p>When two materials touch, their temperatures can differ across the interface. We investigate how accounting for this resistance changes the best arrangement of materials for carrying heat away from a source.</p>
+          <div class="tags"><span>Thermal interfaces</span><span>Topology optimization</span></div>
         </article>
       </div>
     </section>
@@ -165,9 +190,7 @@
         <div class="conference-heading">
           <h2>Conferences and Symposia</h2>
         </div>
-        <figure class="conference-photo is-talk">
-          <img src="images/amir-conference-talk.jpg" alt="Amirhossein Bayat giving an oral presentation">
-        </figure>
+        
         <div class="conference-list">
           <article class="conference-item" id="danfusion-2026">
             <div class="conference-main">
@@ -266,7 +289,7 @@
     <section class="section grant-section" id="granted-funds" aria-label="Granted funds">
       <div class="grant-card">
         <div class="grant-heading">
-          <h2>Granted Funds</h2>
+          <h2>Travel grants</h2>
         </div>
         <div class="grant-list">
           <article class="grant-item">
@@ -351,7 +374,7 @@
     <section class="section teaching-section" id="teaching" aria-label="Teaching experiences">
       <div class="teaching-content">
         <p class="eyebrow">Academic support</p>
-        <h2>Teaching Experiences</h2>
+        <h2>Teaching</h2>
         <div class="teaching-list">
           <div class="teaching-item">
             <span>Spring 2025</span>
@@ -412,7 +435,7 @@
     <section class="section split-section" id="resume">
       <div class="section-heading">
         <p class="eyebrow">Background</p>
-        <h2>Resume</h2>
+        <h2>Curriculum vitae</h2>
         <p>
           A short overview of my academic background, research experience, and technical skills.
         </p>
@@ -430,13 +453,13 @@
           <span>Skills</span>
           <p>MATLAB, Python, Fortran, FreeFEM++, Firedrake, COMSOL Multiphysics, ANSYS Fluent, Abaqus, Tecplot, SolidWorks, CATIA, Inventor, AutoCAD, LaTeX, and scientific presentation.</p>
         </div>
-        <a class="button primary resume-button" href="downloads/Amirhossein_Bayat_resume.pdf" download aria-label="Download resume">Download resume</a>
+        <a class="button primary resume-button" href="downloads/Amirhossein_Bayat_resume.pdf" download aria-label="Download CV">Download CV</a>
       </div>
     </section>
 
     <section class="section" id="interests">
       <div class="section-heading">
-        <p class="eyebrow">What I care about</p>
+        <p class="eyebrow">Research</p>
         <h2>Interests</h2>
         <p>My research interests lie at the intersection of fluid mechanics, heat transfer, topology optimization, and computational design, with a particular focus on turbulent flows, conjugate heat transfer, and high-performance cooling systems.</p>
       </div>
@@ -453,7 +476,7 @@
     <section class="contact-section" id="contact">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2>Let us connect.</h2>
+        <h2>Get in touch</h2>
         <p>
           For research, collaboration, or teaching-related questions, you can reach me by email.
         </p>
@@ -466,11 +489,22 @@
   </main>
 
   <footer class="site-footer">
+    <div class="profiles"><a href="#granted-funds">Grants</a><a href="#research-visit">Research visit</a><a href="#supervision">Supervision</a><a href="#interests">Interests</a></div>
     <span>&copy; 2026 Amirhossein Bayat</span>
     <a href="#top">Back to top</a>
   </footer>
   <script src="script.js"></script>
+  <script>
+    const menu = document.querySelector('.menu');
+    const closeMenu = () => menu.setAttribute('aria-expanded','false');
+    menu.onclick = () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded') !== 'true');
+    document.querySelector('.nav').onclick = closeMenu;
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true'){closeMenu();menu.focus()}
+    });
+  </script>
 </body>
 </html>
+
 
 

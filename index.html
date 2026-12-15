@@ -10,46 +10,109 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=danfusion-e6ac32d6">
   <style>
-    body {background:#faf9f5;--muted:#495860;--shadow:none}
-    .site-header {background:#faf9f5f5;padding:16px max(20px,calc((100% - 1120px)/2));display:flex}
-    .menu {display:none}
-    .brand {align-items:center}
-    .nav a:last-child {color:white;background:var(--accent-dark)}
-    .hero {min-height:0;grid-template-columns:1.13fr 1fr;padding:64px 0;gap:5%}
-    h1,h2 {font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;color:#103d39}
-    h1 {font-size:clamp(3rem,7.6vw,6.65rem);line-height:.96}
-    .eyebrow {letter-spacing:.11em;font-size:.81rem}
-    .hero-text {font-size:1.16rem;line-height:1.55;color:#283936;margin-bottom:14px}
-    .affiliation {line-height:1.55;color:var(--muted);margin-bottom:24px}
-    .profiles {display:flex;flex-wrap:wrap;gap:12px 22px;color:var(--accent-dark);font-weight:600;font-size:.92rem}
-    .hero .profiles {margin-top:22px}
-    .profiles a,.talk a {text-underline-offset:5px;text-decoration-color:#adc6bb}
-    .talk {margin:0;position:relative}
-    .talk div {aspect-ratio:1/1;overflow:hidden;border-radius:6px}
-    .talk img {width:100%;height:100%;object-fit:cover;object-position:68% center;transform:scale(1.38);transform-origin:70% 91%}
-    .talk figcaption {margin-top:12px;color:var(--accent-dark);font-size:.92rem;text-align:right}
-    #papers {border-top:1px solid var(--line);padding-top:40px}
-    main [id],#danfusion-2026 {scroll-margin-top:84px}
-    .ongoing {margin:54px 0 26px}
-    .project-card {min-height:0}
-    .project-card h3 {line-height:1.35}
-    .thermal {background:#e2eee8;justify-content:center}
-    .thermal h3 {font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.12}
-    .project-topline {gap:12px;flex-wrap:wrap}
-    .site-footer {flex-wrap:wrap;gap:22px}
-    @media(max-width:940px){
-      .hero {grid-template-columns:1fr;gap:32px;padding:38px 0}
-      .talk div {aspect-ratio:1.55}
-      .talk img {transform:scale(1.15);object-position:center bottom}
-      .site-header {flex-wrap:wrap;gap:12px;padding:12px 16px}
-      .menu {display:block;background:transparent;color:var(--accent-dark);font:inherit;border:1px solid;border-radius:6px;padding:8px 12px}
-      .nav {width:100%;display:grid;grid-template-columns:1fr 1fr}
-      .menu[aria-expanded=false]+.nav {display:none}
-      h1 {font-size:min(15.6vw,6rem)}
-      .hero-text {font-size:1.07rem}
-      .hero-actions .button {padding:0 12px;font-size:.94rem}
-    }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.paper-image{transition:none}}
+body{--ink:#101d31;--muted:#506076;--line:#dce4ec;--accent:#1161ba;--accent-soft:#eaf3ff;--accent-dark:#104d96;--shadow:none;--night:#071324;--ice:#65eadf;background:#f6f9fc;overflow-x:clip}
+.site-header{background:#071324f7;color:white;padding:16px max(24px,calc((100% - 1160px)/2));border-color:#ffffff20;display:flex}
+.brand{align-items:center;font-weight:600;letter-spacing:-.03em}
+.brand-mark{background:var(--ice);border-radius:11px;color:var(--night);letter-spacing:-.06em;width:38px;height:38px;font-size:1rem}
+.nav a,.menu{color:#d5dfef;font-size:.92rem;font-weight:500}
+.nav a:hover,.menu:hover{color:white;background:#ffffff16}
+.nav a:last-child,.menu{border:1px solid #ffffff50;border-radius:9px;padding-inline:18px}
+.menu{display:none;background:none;cursor:pointer;padding:9px 14px}
+main,.site-footer{width:min(1160px,100% - 48px)}
+.hero{display:block;position:relative;isolation:isolate;padding:clamp(54px,5.7vw,88px) 0;min-height:0;color:white;background:var(--night);box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
+.hero-copy{width:53%}
+.eyebrow,.flow figcaption,.project-topline{font:600 .81rem/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';width:30px;height:2px;background:currentColor}
+.hero .eyebrow{color:var(--ice);margin-bottom:24px}
+h1,h2,h3{letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(4rem,8vw,6.8rem);letter-spacing:-.075em;font-weight:600;line-height:.98;margin-bottom:24px}
+h1 span{color:var(--ice)}
+h2{font-size:clamp(2rem,4vw,3.3rem);font-weight:600}
+h3{letter-spacing:-.025em;line-height:1.32}
+.hero-text{font-size:clamp(1.05rem,1.45vw,1.25rem);max-width:510px;line-height:1.6;color:#c5d3e6;margin-bottom:28px}
+.hero-text a{text-underline-offset:4px}
+.button,.contact-link,.heat-sink-downloads a{border-radius:10px;font-weight:600;transition:background .2s,transform .2s}
+.button:hover,.contact-link:hover,.heat-sink-downloads a:hover{transform:translateY(-2px)}
+.hero .primary{background:var(--ice);color:var(--night);border-color:transparent}
+.hero .secondary{color:white;border-color:#63738b}
+.hero .secondary:hover{background:#ffffff16}
+.profiles{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:.91rem;font-weight:500}
+.hero .profiles{margin-top:24px;color:#bed0e6}
+.profiles a{text-decoration:none}
+.profiles a:hover{text-decoration:underline;text-underline-offset:5px}
+.flow{margin:0;position:absolute;inset:0 calc((100% - 100vw)/2) 0 41%;z-index:-1}
+.flow canvas{display:block;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 34%);background:radial-gradient(ellipse at 55% 46%,#103862,transparent 67%)}
+.flow figcaption{position:absolute;right:max(0px,calc((100vw - 1160px)/2));bottom:24px;color:#c7e1fb;display:flex;align-items:center;gap:14px;font-size:.75rem}
+.flow button{color:white;background:#08182eaa;border:1px solid #b8d5ff78;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:14px}
+.flow button:hover{background:#265686}
+main [id],#danfusion-2026{scroll-margin-top:82px}
+#papers{padding-top:56px}
+.project-card{min-height:0;background:white;border-radius:18px;transition:box-shadow .25s}
+.project-card:hover{box-shadow:0 12px 36px #11336712}
+.project-topline{color:var(--accent);flex-wrap:wrap;gap:8px}
+.project-topline a{text-underline-offset:4px}
+.paper-carousel{background:white;height:clamp(235px,23vw,300px)}
+.carousel-button{background:#071324cc}
+.carousel-dots{width:max-content;margin:auto;padding:7px 10px;background:#102441bd;border-radius:18px}
+.carousel-dots button.is-active{background:var(--ice)}
+.project-card .paper-authors{font-size:.94rem;font-weight:500;color:var(--accent-dark)}
+.tags,.interest-list{gap:7px}
+.tags span,.interest-list span{border:none;font-weight:500}
+.ongoing{margin:56px 0 26px}
+.thermal{background:#e8f2fe}
+.thermal h3{margin:32px 0 20px;font-size:clamp(1.65rem,2.4vw,2.1rem)}
+.conference-card,.visit-card,.grant-card,.teaching-section,.supervision-card{background:none;border:0;border-top:1px solid var(--line);padding:38px 0 0}
+.teaching-content{padding:0;max-width:none}
+main h2{white-space:normal!important}
+.conference-photo{margin:24px 0;border-radius:16px;overflow:hidden}
+.conference-photo img{width:100%;height:clamp(235px,38vw,460px);object-fit:cover;object-position:50% 74%;display:block}
+.heat-sink-section,.contact-section,.resume-card{border-radius:18px}
+.contact-section{background:var(--night)}
+.contact-section .eyebrow{color:var(--ice)}
+.site-footer{flex-wrap:wrap}
+@media(max-width:1208px){.flow figcaption{right:24px}}
+@media(max-width:940px){
+.site-header{flex-wrap:wrap;gap:12px;padding:13px 20px}
+.menu{display:block}
+.nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.menu[aria-expanded=false]+.nav{display:none}
+.hero{padding:44px 0 0}
+.hero-copy{width:100%}
+h1{font-size:min(15.7vw,5.9rem)}
+.hero-text{max-width:620px}
+.flow{position:relative;inset:auto;margin:8px calc((100% - 100vw)/2) 0;height:clamp(258px,61vw,400px)}
+.flow canvas{mask-image:linear-gradient(transparent,black 24%,black 78%,transparent)}
+.flow figcaption{bottom:12px;font-size:.69rem}
+}
+@media(max-width:560px){
+main,.site-footer{width:calc(100% - 36px)}
+.hero .eyebrow{font-size:.72rem;letter-spacing:.055em;gap:8px;margin-bottom:18px}
+.hero .eyebrow:before{width:16px}
+.hero-actions{gap:9px}
+.hero .button{padding:0 12px;font-size:.9rem}
+.hero .profiles{font-size:.83rem;gap:12px}
+#papers{padding-top:36px}
+.paper-carousel{height:225px}
+.project-topline{font-size:.75rem}
+.project-card h3{font-size:1.22rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.flow button:before{display:block;content:'';margin:auto;width:4px;height:12px;border-inline:3px solid currentColor}
+.flow button.paused:before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:0;transform:translateX(1px)}
+.profiles a[href^="https"]:after,.project-topline a:after{content:'';display:inline-block;width:10px;height:10px;margin-left:6px;background:currentColor;clip-path:polygon(15% 0,100% 0,100% 85%,84% 85%,84% 28%,12% 100%,0 88%,72% 16%,15% 16%)}
+@media(max-width:365px){.brand{font-size:.87rem;gap:7px}.site-header{padding:10px 12px}.menu{padding:8px}.hero .button{padding:0 10px;font-size:.84rem}.flow figcaption{font-size:.61rem}}
+.thermal{background:white}
+.thermal h3{margin:10px 0 14px;font-size:1.35rem}
+.comparison{background:white;border-bottom:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px;align-items:center}
+.comparison a{display:block;width:100%;cursor:zoom-in}
+.comparison img{display:block;width:100%;height:auto;max-height:245px;object-fit:contain}
+.comparison [role=group]{display:flex;gap:5px}
+.comparison button{font:600 .875rem Inter,Arial,sans-serif;background:#edf3fa;border:0;border-radius:8px;padding:9px 13px;color:#143861;cursor:pointer}
+.comparison button[aria-pressed=true]{background:#104d96;color:#fff}
+.comparison button:hover{box-shadow:0 0 0 2px #76bbea}
+@media(min-width:861px){.comparison,.ongoing+.project-grid .paper-carousel{height:310px}}
+@media(max-width:560px){.thermal h3{font-size:1.22rem}.comparison button{padding:9px}}
   </style>
 </head>
 <body>
@@ -69,25 +132,24 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Mechanical engineering · Odense, Denmark</p>
-        <h1>Amirhossein<br>Bayat</h1>
-        <p class="hero-text">I design cooling channels for systems that generate intense heat. My research uses topology optimization to find where coolant should flow and where solid material should carry heat away.</p>
-        <p class="affiliation">PhD researcher in the <a href="https://joealexandersen.com/group-2">MSOE group</a> at the University of Southern Denmark.</p>
+        <p class="eyebrow">PhD researcher · Mechanical engineering</p>
+        <h1>Amirhossein<br>Bayat<span>.</span></h1>
+        <p class="hero-text">I use topology optimization to design cooling channels for high heat fluxes. I study turbulent flow and heat transfer in the <a href="https://joealexandersen.com/group-2">MSOE group</a> at the University of Southern Denmark.</p>
         <div class="hero-actions">
           <a class="button primary" href="#papers">Explore research ↓</a>
           <a class="button secondary" href="downloads/Amirhossein_Bayat_resume.pdf" download>Download CV</a>
         </div>
-        <div class="profiles"><a href="https://portal.findresearcher.sdu.dk/en/persons/abay/">SDU profile ↗</a><a href="https://orcid.org/0009-0007-8955-2432">ORCID ↗</a><a href="mailto:abay@sdu.dk">abay@sdu.dk</a></div>
+        <div class="profiles"><a href="https://portal.findresearcher.sdu.dk/en/persons/abay/">SDU profile</a><a href="https://orcid.org/0009-0007-8955-2432">ORCID</a><a href="mailto:abay@sdu.dk">abay@sdu.dk</a></div>
       </div>
-      <figure class="talk">
-        <div><img src="images/amir-conference-talk.jpg" alt="Amirhossein Bayat presenting his work on turbulent flow and high heat flux cooling"></div>
-        <figcaption><a href="#conferences">Talks and conferences ↘</a></figcaption>
+      <figure class="flow">
+        <canvas aria-hidden="true"></canvas>
+        <figcaption>Potential flow around a cylinder <button type="button" aria-label="Pause flow animation">Ⅱ</button></figcaption>
       </figure>
     </section>
 
     <section class="section" id="papers">
       <div class="section-heading">
-        <p class="eyebrow">Selected research</p>
+        <p class="eyebrow">Peer-reviewed articles</p>
         <h2>Publications</h2>
       </div>
       <div class="project-grid">
@@ -108,7 +170,7 @@
           </div>
           <div class="project-topline">
             <span>SMO · 69, 23 (2026)</span>
-            <a href="https://doi.org/10.1007/s00158-025-04212-7" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 01 article">DOI ↗</a>
+            <a href="https://doi.org/10.1007/s00158-025-04212-7" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 01 article">DOI</a>
           </div>
           <h3>Density-based topology optimization for Navier-Stokes flow with free-slip boundary conditions</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
@@ -137,7 +199,7 @@
           </div>
           <div class="project-topline">
             <span>CMAME · 460, 119100 (2026)</span>
-            <a href="https://doi.org/10.1016/j.cma.2026.119100" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 02 article">DOI ↗</a>
+            <a href="https://doi.org/10.1016/j.cma.2026.119100" target="_blank" rel="noopener noreferrer" aria-label="Open Paper 02 article">DOI</a>
           </div>
           <h3>Density-based topology optimization for turbulent fluid flow using the standard k–ε RANS model with wall functions imposed through an implicit wall penalty formulation</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
@@ -175,11 +237,19 @@
             <span>Turbulent flow</span>
           </div>
         </article>
-        <article class="project-card thermal">
+        <article id="tcr" class="project-card thermal">
+          <div class="comparison">
+            <a href="tcr-noTCR.png" target="_blank" rel="noopener" aria-label="Open full-size TCR figure in a new tab"><img width="800" height="368" loading="lazy" src="tcr-noTCR.png" alt="No TCR, initial design and convergence plots"></a>
+            <div role="group" aria-label="Thermal contact resistance case">
+              <button type="button" aria-pressed="true" data-case="noTCR">No TCR</button>
+              <button type="button" aria-pressed="false" data-case="lam10">λ = 10</button>
+              <button type="button" aria-pressed="false" data-case="lam100">λ = 100</button>
+            </div>
+          </div>
           <div class="project-topline"><span>Heat conduction</span><span class="status-label">Under review</span></div>
           <h3>Thermal contact resistance in density-based topology optimization of heat conduction</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
-          <p>When two materials touch, their temperatures can differ across the interface. We investigate how accounting for this resistance changes the best arrangement of materials for carrying heat away from a source.</p>
+          <p>How does resistance at a material interface change the optimal heat path? Compare the initial design (iteration 1 of 660) and convergence plots for three interface models. Select a figure to open it at full size.</p>
           <div class="tags"><span>Thermal interfaces</span><span>Topology optimization</span></div>
         </article>
       </div>
@@ -188,9 +258,10 @@
     <section class="section conference-section" id="conferences" aria-label="Conferences and symposia">
       <div class="conference-card">
         <div class="conference-heading">
-          <h2>Conferences and Symposia</h2>
+          <h2>Conferences and symposia</h2>
         </div>
         
+        <figure class="conference-photo"><img loading="lazy" src="images/amir-conference-talk.jpg" alt="Amirhossein presenting his research on turbulent flow and cooling"></figure>
         <div class="conference-list">
           <article class="conference-item" id="danfusion-2026">
             <div class="conference-main">
@@ -328,7 +399,7 @@
     <section class="section visit-section" id="research-visit" aria-label="Research visit">
       <div class="visit-card">
         <div class="visit-heading">
-          <h2>Research Visit</h2>
+          <h2>Research visit</h2>
         </div>
         <article class="visit-item">
           <div class="visit-main">
@@ -373,7 +444,7 @@
 
     <section class="section teaching-section" id="teaching" aria-label="Teaching experiences">
       <div class="teaching-content">
-        <p class="eyebrow">Academic support</p>
+        <p class="eyebrow">University of Southern Denmark</p>
         <h2>Teaching</h2>
         <div class="teaching-list">
           <div class="teaching-item">
@@ -395,7 +466,7 @@
     <section class="section supervision-section" id="supervision" aria-label="Supervision experience">
       <div class="supervision-card">
         <div class="supervision-heading">
-          <h2>Supervision Experience</h2>
+          <h2>Student supervision</h2>
         </div>
         <div class="supervision-list">
           <article class="supervision-item">
@@ -503,8 +574,87 @@
       if(e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true'){closeMenu();menu.focus()}
     });
   </script>
+<script>
+const comparison=document.querySelector('.comparison');
+comparison.addEventListener('click',event=>{
+  const selected=event.target.closest('button[data-case]');
+  if(!selected)return;
+  comparison.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===selected)));
+  const figure=comparison.querySelector('img');
+  figure.src='tcr-'+selected.dataset.case+'.png';
+  figure.alt=selected.textContent+', initial design and convergence plots';
+  comparison.querySelector('a').href=figure.src;
+});
+// Invert the complex potential w = z + 1/z outside a unit cylinder.
+const field = document.querySelector('.flow canvas'), pen = field.getContext('2d');
+const toggle = document.querySelector('.flow button');
+let moving = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true;
+let tracks = [], base, frame, last = 0, clock = 0;
+function buildField(){
+  const w = field.clientWidth, h = field.clientHeight, d = Math.min(devicePixelRatio,2);
+  if(!w || !h) return;
+  field.width = Math.round(w*d); field.height = Math.round(h*d);
+  const x = w * (innerWidth <= 940 ? .5 : .53), y = h*.465;
+  const r = Math.min(h*.18,w*.149);
+  pen.setTransform(d,0,0,d,x*d,y*d); pen.rotate(-.27);
+  const colors = pen.createLinearGradient(-w*.45,0,w*.45,0);
+  ['#126eff','#278aff','#62fff2','#24bdff','#506afe'].forEach((c,i)=>colors.addColorStop(i/4,c));
+  pen.strokeStyle=colors;
+  tracks=[];
+  for(let i=-135;i<=135;i++){
+    const v=(i+.5)*.041, path=new Path2D(), pts=[];
+    for(let n=0;n<=440;n++){
+      const u=(n-220)*.04, a=u*u-v*v-4, b=2*u*v, m=Math.hypot(a,b);
+      const px=r*(u+Math.sign(u)*Math.sqrt((m+a)/2))/2;
+      const py=r*(v+Math.sign(v)*Math.sqrt((m-a)/2))/2;
+      path.lineTo(px,py);pts.push([px,py]);
+    }
+    const alpha=Math.exp(-Math.abs(v)*.65);
+    pen.globalAlpha=alpha*(.22+.44*Math.pow(Math.cos(v*5),4));
+    pen.lineWidth=i%5===0?1.35:.65;pen.stroke(path);
+    tracks.push({pts,alpha,offset:Math.random()*110});
+  }
+  pen.globalAlpha=1;
+  const globe=pen.createRadialGradient(-r*.36,-r*.62,0,0,0,r);
+  globe.addColorStop(0,'#1b4771');globe.addColorStop(.78,'#071527');globe.addColorStop(1,'#0c2940');
+  pen.fillStyle=globe;pen.beginPath();pen.arc(0,0,r,0,2*Math.PI);pen.fill();
+  pen.strokeStyle='#94fffa';pen.lineWidth=1.3;pen.shadowColor='#45f8ee';pen.shadowBlur=15;pen.stroke();pen.shadowBlur=0;
+  base=document.createElement('canvas');base.width=field.width;base.height=field.height;
+  base.getContext('2d').drawImage(field,0,0);
+  drawField();
+}
+function drawField(){
+  if(!base)return;
+  pen.save();pen.resetTransform();pen.clearRect(0,0,field.width,field.height);pen.drawImage(base,0,0);pen.restore();
+  pen.lineCap='round';pen.strokeStyle='#b8ffff';
+  for(const {pts,alpha,offset} of tracks){
+    pen.globalAlpha=Math.min(.92,alpha*1.35);pen.lineWidth=.6+alpha*.9;
+    pen.beginPath();
+    for(let j=Math.floor((clock+offset)%110);j<439;j+=110){
+      pen.moveTo(...pts[j]);pen.lineTo(...pts[j+1]);pen.lineTo(...pts[j+2]);
+    }
+    pen.stroke();
+  }
+  pen.globalAlpha=1;
+}
+function tick(t){
+  if(t-last>32){clock+=Math.min(60,t-last)*.033;last=t;drawField()}
+  frame=requestAnimationFrame(tick);
+}
+function playback(){
+  cancelAnimationFrame(frame);
+  toggle.textContent='';toggle.classList.toggle('paused',!moving);
+  toggle.setAttribute('aria-label',moving?'Pause flow animation':'Play flow animation');
+  if(moving&&visible)frame=requestAnimationFrame(tick);
+}
+toggle.onclick=()=>{moving=!moving;playback()};
+new ResizeObserver(buildField).observe(field);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()}).observe(field);
+playback();
+</script>
 </body>
 </html>
+
 
 
 

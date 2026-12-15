@@ -106,7 +106,7 @@ main,.site-footer{width:calc(100% - 36px)}
 .thermal h3{margin:10px 0 14px;font-size:1.35rem}
 .comparison{background:white;border-bottom:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:center;gap:8px;align-items:center}
 .comparison a{display:block;width:100%;cursor:zoom-in}
-.comparison img{display:block;width:100%;height:auto;max-height:245px;object-fit:contain}
+.comparison video{display:block;width:100%;height:auto;max-height:245px;object-fit:contain}
 .comparison [role=group]{display:flex;gap:5px}
 .comparison button{font:600 .875rem Inter,Arial,sans-serif;background:#edf3fa;border:0;border-radius:8px;padding:9px 13px;color:#143861;cursor:pointer}
 .comparison button[aria-pressed=true]{background:#104d96;color:#fff}
@@ -239,7 +239,7 @@ main,.site-footer{width:calc(100% - 36px)}
         </article>
         <article id="tcr" class="project-card thermal">
           <div class="comparison">
-            <a href="tcr-noTCR.png" target="_blank" rel="noopener" aria-label="Open full-size TCR figure in a new tab"><img width="800" height="368" loading="lazy" src="tcr-noTCR.png" alt="No TCR, initial design and convergence plots"></a>
+            <video width="800" height="368" controls muted loop playsinline preload="none" poster="tcr-noTCR.png" aria-label="No TCR optimization history" src="tcr-noTCR.mp4"></video>
             <div role="group" aria-label="Thermal contact resistance case">
               <button type="button" aria-pressed="true" data-case="noTCR">No TCR</button>
               <button type="button" aria-pressed="false" data-case="lam10">λ = 10</button>
@@ -249,7 +249,7 @@ main,.site-footer{width:calc(100% - 36px)}
           <div class="project-topline"><span>Heat conduction</span><span class="status-label">Under review</span></div>
           <h3>Thermal contact resistance in density-based topology optimization of heat conduction</h3>
           <p class="paper-authors">Amirhossein Bayat, Hao Li, and Joe Alexandersen.</p>
-          <p>How does resistance at a material interface change the optimal heat path? Compare the initial design (iteration 1 of 660) and convergence plots for three interface models. Select a figure to open it at full size.</p>
+          <p>How does resistance at a material interface change the optimal heat path? Watch the design evolve alongside its convergence plots. Switch between the three interface models to compare how the heat paths develop.</p>
           <div class="tags"><span>Thermal interfaces</span><span>Topology optimization</span></div>
         </article>
       </div>
@@ -576,14 +576,32 @@ main,.site-footer{width:calc(100% - 36px)}
   </script>
 <script>
 const comparison=document.querySelector('.comparison');
+const historyVideo=comparison.querySelector('video');
+let allowPlayback=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let inView=false;
+function playHistory(){
+  if(inView && allowPlayback && !document.hidden) historyVideo.play().catch(()=>{});
+  else if(!historyVideo.paused) historyVideo.pause();
+}
+historyVideo.addEventListener('pause',()=>{
+  if(inView && !document.hidden && historyVideo.readyState>=2 && historyVideo.paused) allowPlayback=false;
+});
+historyVideo.addEventListener('play',()=>allowPlayback=true);
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  playHistory();
+},{threshold:.2}).observe(historyVideo);
+document.addEventListener('visibilitychange',playHistory);
 comparison.addEventListener('click',event=>{
   const selected=event.target.closest('button[data-case]');
   if(!selected)return;
   comparison.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button===selected)));
-  const figure=comparison.querySelector('img');
-  figure.src='tcr-'+selected.dataset.case+'.png';
-  figure.alt=selected.textContent+', initial design and convergence plots';
-  comparison.querySelector('a').href=figure.src;
+  const stem='tcr-'+selected.dataset.case;
+  historyVideo.poster=stem+'.png';
+  historyVideo.src=stem+'.mp4';
+  historyVideo.setAttribute('aria-label',selected.textContent+' optimization history');
+  allowPlayback=true;
+  playHistory();
 });
 // Invert the complex potential w = z + 1/z outside a unit cylinder.
 const field = document.querySelector('.flow canvas'), pen = field.getContext('2d');
@@ -654,6 +672,7 @@ playback();
 </script>
 </body>
 </html>
+
 
 
 
